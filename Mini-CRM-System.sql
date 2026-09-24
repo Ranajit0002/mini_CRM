@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Aug 18, 2026 at 10:19 AM
+-- Generation Time: Aug 20, 2026 at 04:31 AM
 -- Server version: 8.0.46-0ubuntu0.24.04.3
 -- PHP Version: 8.4.24
 
@@ -32,6 +32,14 @@ CREATE TABLE `cache` (
   `value` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
   `expiration` bigint NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `cache`
+--
+
+INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
+('laravel-cache-ranajit0217@gmail.com|127.0.0.1', 'i:5;', 1787159473),
+('laravel-cache-ranajit0217@gmail.com|127.0.0.1:timer', 'i:1787159473;', 1787159473);
 
 -- --------------------------------------------------------
 
@@ -70,12 +78,22 @@ CREATE TABLE `failed_jobs` (
 CREATE TABLE `follow_ups` (
   `id` bigint UNSIGNED NOT NULL,
   `lead_id` bigint UNSIGNED NOT NULL,
-  `follow_up_date` date NOT NULL,
+  `user_id` bigint UNSIGNED NOT NULL,
   `notes` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `follow_up_date` datetime NOT NULL,
   `status` enum('pending','completed') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `follow_ups`
+--
+
+INSERT INTO `follow_ups` (`id`, `lead_id`, `user_id`, `notes`, `follow_up_date`, `status`, `created_at`, `updated_at`) VALUES
+(1, 1, 2, 'Overdue: Send revised project contract.', '2026-08-17 12:38:01', 'completed', '2026-08-19 07:08:01', '2026-08-19 11:42:50'),
+(2, 1, 2, 'Due Today: Product walkthrough demo call.', '2026-08-19 14:38:01', 'completed', '2026-08-19 07:08:01', '2026-08-19 11:42:58'),
+(3, 1, 2, 'Upcoming: Check in regarding budget approval.', '2026-08-23 12:38:01', 'completed', '2026-08-19 07:08:01', '2026-08-19 11:43:02');
 
 -- --------------------------------------------------------
 
@@ -132,6 +150,13 @@ CREATE TABLE `leads` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `leads`
+--
+
+INSERT INTO `leads` (`id`, `user_id`, `name`, `email`, `phone`, `company`, `source`, `status`, `expected_value`, `created_at`, `updated_at`) VALUES
+(1, 2, 'Acme Innovations', 'contact@acme.com', '+1 555-0199', 'Acme Corp', 'Website', 'contacted', NULL, '2026-08-19 07:08:01', '2026-08-19 07:08:01');
+
 -- --------------------------------------------------------
 
 --
@@ -153,7 +178,8 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (2, '0001_01_01_000001_create_cache_table', 1),
 (3, '0001_01_01_000002_create_jobs_table', 1),
 (4, '2026_08_18_060503_create_leads_table', 1),
-(5, '2026_08_18_060806_create_follow_ups_table', 1);
+(5, '2026_08_18_060806_create_follow_ups_table', 1),
+(6, '2026_08_19_044750_add_role_to_users_table', 1);
 
 -- --------------------------------------------------------
 
@@ -188,8 +214,7 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `role`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('2CtxWfyOQu72DA7gqm6MOSY6ZqyzHs4s0NT0aig4', 2, 'sales', '127.0.0.1', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJHSzlIYnVLNU9sOWpJRjRoRE9tY2dUQXd3QVI3UnFYdnUyOElMa3hiIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvbG9jYWxob3N0OjgwMDBcL2ZvbGxvdy11cHNcL3VwY29taW5nIiwicm91dGUiOiJmb2xsb3ctdXBzLnVwY29taW5nIn0sInVybCI6W10sImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjoyfQ==', 1787047612),
-('hhImQg11yAq4V074End9l70JzWdaAv6xZ02hgKqA', 1, 'sales', '127.0.0.1', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJ6WlZMbkM5cW9uQjBGenhzNTRrZ0dvSUNBSHpyT1dXMERnT0swTFo5IiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cL2xvY2FsaG9zdDo4MDAwXC9kYXNoYm9hcmQiLCJyb3V0ZSI6ImRhc2hib2FyZCJ9LCJfZmxhc2giOnsib2xkIjpbXSwibmV3IjpbXX0sInVybCI6eyJpbnRlbmRlZCI6Imh0dHA6XC9cL2xvY2FsaG9zdDo4MDAwXC9kYXNoYm9hcmQifSwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjF9', 1787045138);
+('7VXNLV9x82wz5Xd7e9KQRetjsMuy1qEaSCMLsq9e', 2, 'sales', '127.0.0.1', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJJRFlXWHk2TVZGYWRJNmZPMkdDcjFSN1lTaHFOY09qVVowbHpKUGoxIiwiX2ZsYXNoIjp7Im9sZCI6W10sIm5ldyI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvbG9jYWxob3N0OjgwMDBcL3Byb2ZpbGUiLCJyb3V0ZSI6InByb2ZpbGUuZWRpdCJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6Mn0=', 1787163939);
 
 -- --------------------------------------------------------
 
@@ -201,6 +226,7 @@ CREATE TABLE `users` (
   `id` bigint UNSIGNED NOT NULL,
   `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `role` enum('admin','sales') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'sales',
   `email_verified_at` timestamp NULL DEFAULT NULL,
   `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
@@ -212,8 +238,9 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES
-(2, 'Ranajit Hazra', 'hranajit17@gmail.com', NULL, '$2y$12$q4mgbP8tiG0IW9rSkh.IfuzEP4gLNnX0Wn03bvasFAQ8Hz/BxQxdu', NULL, '2026-08-18 04:24:18', '2026-08-18 04:24:18');
+INSERT INTO `users` (`id`, `name`, `email`, `role`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`) VALUES
+(1, 'Admin User', 'admin@crm.com', 'admin', '2026-08-19 07:08:01', '$2y$12$vxcW9Ip.EFzgxeRRUfcCauxqYVdEeroAlKK9lU0fciZTu.t8UAgYe', 'jZidLJddCwrnnVM6OpdOmStWSW3xBi8w0OVF25WinsPQiHISv9dtDrDYVfZE', '2026-08-19 07:08:01', '2026-08-19 07:08:01'),
+(2, 'Ranajit Hazra', 'ranajit@crm.com', 'sales', '2026-08-19 07:08:01', '$2y$12$sejVUvZsij/kHQHZyU7t7.Ay0c96UeeOH5YCf3JXR3TskMvygux2.', 'jo1OsZUUynZ7GKd1sWjp5XJBFLDvWgCbeGqVrR4RLSOEGGNReqQYyGKrEYKx', '2026-08-19 07:08:01', '2026-08-19 07:08:01');
 
 --
 -- Indexes for dumped tables
@@ -246,7 +273,8 @@ ALTER TABLE `failed_jobs`
 --
 ALTER TABLE `follow_ups`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `follow_ups_lead_id_foreign` (`lead_id`);
+  ADD KEY `follow_ups_lead_id_foreign` (`lead_id`),
+  ADD KEY `follow_ups_user_id_foreign` (`user_id`);
 
 --
 -- Indexes for table `jobs`
@@ -309,7 +337,7 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT for table `follow_ups`
 --
 ALTER TABLE `follow_ups`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `jobs`
@@ -321,13 +349,13 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT for table `leads`
 --
 ALTER TABLE `leads`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `users`
@@ -343,7 +371,8 @@ ALTER TABLE `users`
 -- Constraints for table `follow_ups`
 --
 ALTER TABLE `follow_ups`
-  ADD CONSTRAINT `follow_ups_lead_id_foreign` FOREIGN KEY (`lead_id`) REFERENCES `leads` (`id`) ON DELETE CASCADE;
+  ADD CONSTRAINT `follow_ups_lead_id_foreign` FOREIGN KEY (`lead_id`) REFERENCES `leads` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `follow_ups_user_id_foreign` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `leads`

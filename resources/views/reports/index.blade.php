@@ -1,85 +1,121 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container py-4">
-    <h2 class="mb-4"><i class="bi bi-bar-chart-fill"></i> Sales Reports</h2>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+    <div>
+        <h2 class="fw-bold mb-1"><i class="bi bi-bar-chart-fill me-2"></i>Sales & Analytics Reports</h2>
+        <p class="text-muted mb-0">Overview of pipeline performance, revenue conversion, and team performance metrics.</p>
+    </div>
+</div>
 
-    <!-- Summary Cards -->
-    <div class="row g-3 mb-4">
-        <div class="col-md-4">
-            <div class="card text-white bg-dark shadow-sm">
-                <div class="card-body">
-                    <h6 class="card-title text-uppercase text-muted">Total Leads</h6>
-                    <h3>{{ $totalLeads }}</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card text-white bg-success shadow-sm">
-                <div class="card-body">
-                    <h6 class="card-title text-uppercase text-white-50">Converted Leads</h6>
-                    <h3>{{ $convertedLeadsCount }}</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card text-white bg-danger shadow-sm">
-                <div class="card-body">
-                    <h6 class="card-title text-uppercase text-white-50">Lost Leads</h6>
-                    <h3>{{ $lostLeadsCount }}</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card bg-light shadow-sm">
-                <div class="card-body">
-                    <h6 class="card-title text-uppercase text-muted">Total Expected Revenue</h6>
-                    <h3 class="text-primary">${{ number_format($totalExpectedRevenue, 2) }}</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="card bg-light shadow-sm">
-                <div class="card-body">
-                    <h6 class="card-title text-uppercase text-muted">Total Converted Revenue</h6>
-                    <h3 class="text-success">${{ number_format($totalConvertedRevenue, 2) }}</h3>
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body p-3">
+                <div class="text-muted small text-uppercase fw-semibold mb-1">Total Pipeline Leads</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <h3 class="fw-bold mb-0 text-dark">{{ number_format($totalLeads ?? 0) }}</h3>
+                    <div class="rounded-circle bg-light p-2 text-dark"><i class="bi bi-people fs-4"></i></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Sales User Wise Report Table -->
-    <div class="card shadow-sm">
-        <div class="card-header bg-dark text-white">
-            <h5 class="mb-0"><i class="bi bi-person-badge"></i> Sales User Wise Report</h5>
-        </div>
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-striped table-hover mb-0 align-middle">
-                    <thead class="table-secondary">
-                        <tr>
-                            <th>Sales User</th>
-                            <th>Leads</th>
-                            <th>Converted</th>
-                            <th>Revenue</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($salesUserReports as $report)
-                        <tr>
-                            <td>{{ $report->name }}</td>
-                            <td>{{ $report->total_leads }}</td>
-                            <td>{{ $report->converted_leads_count }}</td>
-                            <td>${{ number_format($report->converted_revenue ?? 0, 2) }}</td>
-                        </tr>
-                        @empty
-                        <tr>
-                            <td colspan="4" class="text-center py-4 text-muted">No sales users found.</td>
-                        </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-start border-success border-4">
+            <div class="card-body p-3">
+                <div class="text-muted small text-uppercase fw-semibold mb-1">Converted Deals</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <h3 class="fw-bold mb-0 text-success">{{ number_format($convertedLeadsCount ?? 0) }}</h3>
+                    <div class="rounded-circle bg-success-subtle p-2 text-success"><i class="bi bi-check-circle fs-4"></i></div>
+                </div>
             </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100 border-start border-danger border-4">
+            <div class="card-body p-3">
+                <div class="text-muted small text-uppercase fw-semibold mb-1">Lost Opportunities</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <h3 class="fw-bold mb-0 text-danger">{{ number_format($lostLeadsCount ?? 0) }}</h3>
+                    <div class="rounded-circle bg-danger-subtle p-2 text-danger"><i class="bi bi-x-circle fs-4"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body p-3">
+                <div class="text-muted small text-uppercase fw-semibold mb-1">Expected Pipeline Value</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <h3 class="fw-bold mb-0 text-primary">${{ number_format($totalExpectedRevenue ?? 0, 2) }}</h3>
+                    <div class="rounded-circle bg-primary-subtle p-2 text-primary"><i class="bi bi-currency-dollar fs-4"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body p-3">
+                <div class="text-muted small text-uppercase fw-semibold mb-1">Total Converted Revenue</div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <h3 class="fw-bold mb-0 text-success">${{ number_format($totalConvertedRevenue ?? 0, 2) }}</h3>
+                    <div class="rounded-circle bg-success-subtle p-2 text-success"><i class="bi bi-graph-up-arrow fs-4"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white border-bottom py-3">
+        <h5 class="fw-bold mb-0"><i class="bi bi-person-badge me-2 text-dark"></i>Sales Representative Breakdown</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Sales Representative</th>
+                        <th class="text-center">Assigned Leads</th>
+                        <th class="text-center">Converted</th>
+                        <th class="text-center">Conversion Rate</th>
+                        <th class="text-end pe-4">Converted Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($salesUserReports ?? [] as $report)
+                    <tr>
+                        <td class="ps-4">
+                            <span class="fw-bold text-dark">{{ optional($report)->name }}</span>
+                            <div class="text-muted small">{{ optional($report)->email ?? '' }}</div>
+                        </td>
+                        <td class="text-center">{{ number_format(optional($report)->total_leads ?? 0) }}</td>
+                        <td class="text-center">
+                            <span class="badge bg-success-subtle text-success px-2 py-1">{{ number_format(optional($report)->converted_leads_count ?? 0) }}</span>
+                        </td>
+                        <td class="text-center">
+                            <span class="fw-semibold">
+                                {{ (optional($report)->total_leads ?? 0) > 0 ? round(((optional($report)->converted_leads_count ?? 0) / optional($report)->total_leads) * 100, 1) : 0 }}%
+                            </span>
+                        </td>
+                        <td class="text-end pe-4 fw-bold text-success">
+                            ${{ number_format(optional($report)->converted_revenue ?? 0, 2) }}
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="bi bi-person-x fs-1 d-block mb-2 text-secondary"></i>
+                            No sales performance data available.
+                        </td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
     </div>
 </div>

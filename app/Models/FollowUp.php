@@ -10,7 +10,9 @@ class FollowUp extends Model
     use HasFactory;
 
     protected $fillable = ['lead_id', 'follow_up_date', 'notes', 'status'];
-
+    protected $casts = [
+        'follow_up_date' => 'date'
+    ];
     public function lead()
     {
         return $this->belongsTo(Lead::class);

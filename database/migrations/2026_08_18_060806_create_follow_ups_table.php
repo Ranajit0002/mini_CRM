@@ -10,9 +10,10 @@ return new class extends Migration
     {
         Schema::create('follow_ups', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('lead_id')->constrained()->cascadeOnDelete();
-            $table->date('follow_up_date');
+            $table->foreignId('lead_id')->constrained()->onDelete('cascade');
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
             $table->text('notes');
+            $table->dateTime('follow_up_date');
             $table->enum('status', ['pending', 'completed'])->default('pending');
             $table->timestamps();
         });
